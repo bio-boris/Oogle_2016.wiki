@@ -1,6 +1,7 @@
 Welcome to the Oogle_2016 wiki!
 
 # Getting the Data
+* Download from Phytozome
 
 # Generating BLAST Data
 * Prepping the directories
