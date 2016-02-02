@@ -4,7 +4,7 @@ Welcome to the Oogle_2016 wiki!
 * Download from Phytozome
 
 # Generating BLAST Data
-* Prepping the directories
+* [[Prepping the directories]]
 * Format Databases
 * BLAST
 * Check to see what has completed, and what needs to be re-run. Re-Run until all blast is done
