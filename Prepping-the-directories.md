@@ -1,4 +1,5 @@
 1. Unzip all files
+
 ```
 cd phytozome11
 find | grep protein.fa.gz | xargs gunzip
