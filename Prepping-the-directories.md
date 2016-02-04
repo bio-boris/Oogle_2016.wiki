@@ -1,12 +1,10 @@
-Step 1)
-Unzip all files
+1. Unzip all files
 ```
-    cd phytozome11
-    find | grep protein.fa.gz | xargs gunzip
+cd phytozome11
+find | grep protein.fa.gz | xargs gunzip
 ``
 
-Step 2)
-Format the blast databases
+2. Format the blast databases
 
 ```
      find | grep *protein.fa.gz | xargs tar -xvf 
