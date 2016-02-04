@@ -3,7 +3,7 @@
 ```
 cd phytozome11
 find | grep protein.fa.gz | xargs gunzip
-``
+```
 
 2. Format the blast databases
 
