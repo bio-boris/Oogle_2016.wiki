@@ -1,17 +1,20 @@
 1. Unzip all files
 
 ```
-cd phytozome11
+cd /home/sadkhin2/scratch/phytozome_11
 find | grep protein.fa.gz | xargs gunzip
 ```
 
 2. Format the blast databases
 
 ```
-find | grep *protein.fa.gz | xargs tar -xvf 
-find | grep *protein.fa > list_of_protein_databases 
-for db in cat `list_of_protein_databases`
-formatdb -p T -I db done
+find | grep protein.fa  | grep -v early_release > list_of_protein_databases
+for db in `cat list_of_protein_databases`
+do
+        command="time formatdb -pT -i $db"
+        echo $command
+        $command
+done
 ```
 
 Step 3)
@@ -22,7 +25,12 @@ Create blast directories
 Step 4)
 Submit blast jobs
 ```
-blastall -p -i Organism1.protein.fa -d Organism2.protein.fa -o Organism1.Organism2.blast -m8
+
+create lockfile
+blastall -p -i Organism1.protein.fa -d Organism2.protein.fa -o Organism1.Organism2.blast.tmp -m8
+mv Organism1.Organism2.blast.tmp  Organism1.Organism2.blast 
+remove lockfile
+
 qsub -q aces 'blast.qsub'
 ```
 
